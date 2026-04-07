@@ -1,8 +1,10 @@
-import { IonPage, IonHeader, IonToolBar, IonButtons, IonMenuButton, IonTitle, IonContent, IonButton, useIonRouter} from "@ionic/react";
+//import { IonToolbar } from "@ionic/react"
+
+import { IonPage, IonHeader, IonToolbar, IonButtons, IonMenuButton, IonTitle, IonContent, IonButton, useIonRouter } from "@ionic/react";
 
 
 const Login:React.FC = () => {
-    const navigation = useIonRouter();
+    const navigation =useIonRouter();
 
     const doLogin = () => {
         navigation.push('/app', 'forward', 'replace');
@@ -10,13 +12,23 @@ const Login:React.FC = () => {
     return(
         <IonPage>
             <IonHeader>
-                <IonToolBar>
-                    <IonButtons slot= "start">
-                        <IonMenuButton></IonMenuButton>
-                    </IonButtons>
-                    <IonTitle>Login</IonTitle>
-                </IonToolBar>
+                <IonToolbar>
+                      <IonButtons slot= "start">
+                           <IonMenuButton></IonMenuButton>                          
+                      </IonButtons>
+                      <IonTitle>Login</IonTitle>
+                </IonToolbar>
             </IonHeader>
+
+            <IonContent fullscreen>
+                <IonButton expand="full" onClick={() => doLogin()}>
+                    Login
+                </IonButton>
+            </IonContent>
         </IonPage>
-    )
+           
+
+    );
 }
+
+export default Login;

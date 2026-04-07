@@ -1,3 +1,5 @@
+
+
 import { Redirect, Route } from 'react-router-dom';
 import { IonApp, IonRouterOutlet, setupIonicReact } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
@@ -28,11 +30,11 @@ import '@ionic/react/css/display.css';
 
 /* import '@ionic/react/css/palettes/dark.always.css'; */
 /* import '@ionic/react/css/palettes/dark.class.css'; */
+
 import '@ionic/react/css/palettes/dark.system.css';
 
 /* Theme variables */
 import './theme/variables.css';
-import Template from './pages/Template';
 import Login from './pages/Login';
 import Menu from './pages/Menu';
 
@@ -43,12 +45,13 @@ const App: React.FC = () => (
     <IonReactRouter>
       <IonRouterOutlet>
         
-         <Route exact path="/"> component={Login} 
-         <Route path="/app" component={Menu}/>
-          
+        <Route exact path ="/" component={Login} />
+        <Route path ="/app" component={Menu} />
+       
       </IonRouterOutlet>
     </IonReactRouter>
   </IonApp>
-  );
+);
+
 
 export default App;
