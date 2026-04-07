@@ -1,17 +1,55 @@
-//import { IonToolBar } from "@ionic/react"
-import { IonMenuButton } from "@ionic/react"
-import { IonButtons, IonContent, IonHeader, IonButton, IonPage, IonTitle, IonToolBar} from 
+// Declaration imports
 
-const Template:React.FC = () => {
-    return(
+import { 
+    IonButtons, 
+    IonContent, 
+    IonHeader, 
+    IonMenuButton, 
+    IonPage, 
+    IonTitle, 
+    IonToolbar } 
+from "@ionic/react";
+
+
+const Template : React.FC = () => {
+
+    return (
+
         <IonPage>
             <IonHeader>
-                <IonToolBar>
-                    <IonButtons slot= "start">
+                <IonToolbar>
+
+                    <IonButtons slot="start">
+
                         <IonMenuButton></IonMenuButton>
-                    </IonButtons>
-                </IonToolBar>
+                    </IonButtons> 
+
+                    <IonTitle>
+                        Template
+
+                    </IonTitle>
+
+
+                  
+                </IonToolbar>
             </IonHeader>
+
+            <IonContent fullscreen> 
+
+                <h1>Template</h1>
+            </IonContent>
+
+
         </IonPage>
+
+
     );
+
+
 };
+
+export default Template;
+
+// logic
+
+// render ui
