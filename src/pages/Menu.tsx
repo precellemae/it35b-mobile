@@ -33,7 +33,6 @@ const Menu:React.FC = () => {
                             </IonItem>
                         </IonMenuToggle>
                     ))}
-
                     <IonButton routerLink="/" routerDirection="back" expand="full">
                       <IonIcon icon={logOutOutline} slot="start"></IonIcon>
                       Logout

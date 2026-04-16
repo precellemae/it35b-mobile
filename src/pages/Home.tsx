@@ -1,33 +1,52 @@
-import { IonButton, IonContent, IonHeader, IonMenuButton, IonPage, IonProgressBar, IonTitle, IonToolbar } from '@ionic/react';
-import ExploreContainer from '../components/ExploreContainer';
-import './Home.css';
+import { Redirect, Route } from "react-router";
+import Feed from "./home-tabs/Feed";
+import Search from "./home-tabs/Search";
+import Favorites from "./home-tabs/Favorites";
+import { IonTabs, IonTabBar, IonToolbar, IonTitle, IonTabButton, IonIcon, IonRouterOutlet, IonLabel } from "@ionic/react";
+import { IonReactRouter } from "@ionic/react-router";
+import { bookOutline, star, search } from "ionicons/icons";
 
 
 const Home: React.FC = () => {
-  return (
-    <IonPage>
-      
-      <IonHeader>
-        <IonToolbar>
-          <IonButton slot="start">
-              <IonMenuButton></IonMenuButton>
-          </IonButton>
-          <IonTitle>Blank</IonTitle>
-        </IonToolbar>
-      </IonHeader>
-      <IonContent fullscreen>
-        <IonHeader collapse="condense">
-          <IonToolbar>
-            <IonTitle size="large">Blank</IonTitle>
-          </IonToolbar>
-        </IonHeader>
-        <ExploreContainer />
-        
-   
-      </IonContent>
-    </IonPage>
-  );
-};
+const tabs = [
 
+  {name: "Feed", tab: 'feed', url:'/app/home/feed', icon:bookOutline},
+  {name: "Favorites", tab: 'favorites', url: '/app/home/favorites', icon:star},
+  {name: "Search", tab: 'search', url: '/app/home/search', icon:search}
+]
+
+
+return(
+  <IonReactRouter>
+    <IonTabs>
+      <IonTabBar slot="bottom">
+        <IonToolbar>
+          <IonTitle>Home</IonTitle>
+        </IonToolbar>
+
+        {tabs.map((item,index) => (
+          <IonTabButton key={index} tab={item.tab} href={item.url}>
+            <IonIcon icon={item.icon}/>
+            <IonLabel>{item.name}</IonLabel>
+          </IonTabButton>
+        ))}
+      </IonTabBar>
+<IonRouterOutlet>
+  <Route exact path="/app/home/feed" component={Feed}/>
+  <Route exact path="/app/home">
+  <Redirect to="/app/home/feed"/>
+  </Route>
+  <Route exact path="/app/home/feed" component={Feed}/>
+  <Route exact path="/app/home/favorites" component={Favorites}/>
+  <Route exact path="/app/home/search" component={Search}/>
+</IonRouterOutlet>
+
+
+    </IonTabs>
+  </IonReactRouter>
+
+
+);
+};
 
 export default Home;
