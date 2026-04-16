@@ -1,7 +1,4 @@
-{
-  "name": "it35b-mobile",
-  "integrations": {
-    "capacitor": {}
-  },
-  "type": "react-vite"
-}
+import { IonPage, IonHeader, IonToolbar, IonButton, IonMenuButton, IonTitle, IonContent} from "ionic/react";
+import { search } from "ionicons/icons";
+
+const Search:React.FC 
