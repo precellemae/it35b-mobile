@@ -25,8 +25,7 @@ const Login:React.FC = () => {
                     Login
                 </IonButton>
             </IonContent>
-        </IonPage>
-           
+        </IonPage>          
 
     );
 }
