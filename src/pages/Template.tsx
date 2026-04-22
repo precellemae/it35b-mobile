@@ -29,8 +29,7 @@ const Template : React.FC = () => {
 
                     </IonTitle>
 
-
-                  
+               
                 </IonToolbar>
             </IonHeader>
 
